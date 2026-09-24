@@ -12,6 +12,25 @@ and **daisyUI 5**. Everything loads from CDN: no npm install, CLI, or build step
 Tailwind, daisyUI, and the Inter font load from external CDNs. You can also use
 your editor's local preview server if you prefer.
 
+## Project structure
+
+```text
+adminkit/
+├── index.html           Dashboard
+├── table.html           Data table
+├── form.html            Create/edit form
+├── profile.html         Edit profile page
+├── blank.html           Starter page for new screens
+├── assets/
+│   └── js/
+│       ├── app.js       Shared sidebar and account dropdown behavior
+│       └── profile.js   Profile photo preview and removal
+└── README.md            Setup and customization guide
+```
+
+Keep the `assets` directory beside the HTML files. All pages use
+`assets/js/app.js`, while only `profile.html` uses `assets/js/profile.js`.
+
 ## Pages
 
 | File | Contents |
@@ -22,8 +41,8 @@ your editor's local preview server if you prefer.
 | `profile.html` | Edit profile with a photo preview, personal information, and password form |
 | `blank.html` | Starter page to copy when adding a screen |
 
-Every page has a desktop sidebar, mobile sidebar, sticky topbar, and user footer.
-Icons are inline SVG, so no icon library is needed.
+All five pages have a desktop sidebar, mobile sidebar, sticky topbar, and account
+footer. Icons are inline SVG, so no icon library is needed.
 
 ## JavaScript files
 
@@ -183,9 +202,9 @@ CSS-based theme syntax in each page:
   behavior.
 - Records and statistics are sample content. Search, status filtering, select
   all, pagination, notifications, and export are UI placeholders.
-- The general form (`form.html`) has no save handler or backend. Submitting it uses the browser's
-  default form submission; it does not save a record. Edit links open the same
-  empty form and do not load record data.
+- The general form (`form.html`) has no save handler or backend. Submitting it
+  uses the browser's default form submission; it does not save a record. Edit
+  links open the same empty form and do not load record data.
 
 ## CDN setup and documentation
 
