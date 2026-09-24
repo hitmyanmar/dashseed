@@ -1,125 +1,129 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
-          },
-        },
-      };
-    </script>
+
+    <!-- daisyUI components + Tailwind layout utilities (no build step) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
     <title>Dashboard - AdminKit</title>
   </head>
-  <body class="bg-zinc-50 font-sans text-zinc-900 antialiased">
+  <body class="bg-base-200 font-sans text-base-content antialiased">
     <!-- Desktop sidebar -->
     <aside
-      class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-zinc-200 bg-white lg:flex"
+      class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-base-300 bg-base-100 lg:flex"
     >
-      <div class="flex h-16 items-center border-b border-zinc-200 px-6">
-        <a
-          href="index.html"
-          class="flex items-center gap-2.5 font-semibold tracking-tight"
-        >
+      <div class="flex h-16 items-center border-b border-base-300 px-6">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
           <span
-            class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-sm font-bold text-white"
-            >A</span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral text-sm font-bold text-neutral-content"
           >
+            A
+          </span>
           <span>AdminKit</span>
         </a>
       </div>
-      <nav class="flex-1 space-y-1 p-4">
-        <a
-          href="index.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition bg-zinc-900 text-white shadow-sm"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
-          ><span>Dashboard</span></a
-        >
-        <a
-          href="table.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="M3 10h18M9 4v16" /></svg
-          ><span>Data Table</span></a
-        >
-        <a
-          href="form.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
-            <path d="m13.5 6.5 4 4" /></svg
-          ><span>Forms</span></a
-        >
-        <a
-          href="blank.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 3h8l4 4v14H6z" />
-            <path d="M14 3v5h5" /></svg
-          ><span>Blank Page</span></a
-        >
+      <nav class="flex-1 overflow-y-auto p-2" aria-label="Main navigation">
+        <!-- Move menu-active and aria-current to this page's link. -->
+        <ul class="menu w-full gap-1">
+          <li>
+            <a href="index.html" class="menu-active" aria-current="page">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="table.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M9 4v16"></path>
+              </svg>
+              <span>Data Table</span>
+            </a>
+          </li>
+          <li>
+            <a href="form.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                <path d="m13.5 6.5 4 4"></path>
+              </svg>
+              <span>Forms</span>
+            </a>
+          </li>
+          <li>
+            <a href="blank.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h8l4 4v14H6z"></path>
+                <path d="M14 3v5h5"></path>
+              </svg>
+              <span>Blank Page</span>
+            </a>
+          </li>
+        </ul>
       </nav>
-      <div class="border-t border-zinc-200 p-4">
+      <div class="border-t border-base-300 p-4">
         <div class="flex items-center gap-3 rounded-xl p-2">
           <div
-            class="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs font-semibold"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
           >
             AD
           </div>
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-medium">Admin User</p>
-            <p class="truncate text-xs text-zinc-500">admin@example.com</p>
+            <p class="truncate text-xs text-base-content/60">admin@example.com</p>
           </div>
         </div>
       </div>
@@ -133,27 +137,25 @@
     ></div>
     <aside
       id="mobileSidebar"
-      class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-zinc-200 bg-white transition-transform duration-200 lg:hidden"
+      class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-base-300 bg-base-100 transition-transform duration-200 lg:hidden"
     >
-      <div
-        class="flex h-16 items-center justify-between border-b border-zinc-200 px-5"
-      >
-        <a
-          href="index.html"
-          class="flex items-center gap-2.5 font-semibold tracking-tight"
-          ><span
-            class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-sm font-bold text-white"
-            >A</span
-          ><span>AdminKit</span></a
-        >
+      <div class="flex h-16 items-center justify-between border-b border-base-300 px-5">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral text-sm font-bold text-neutral-content"
+          >
+            A
+          </span>
+          <span>AdminKit</span>
+        </a>
         <button
           id="closeSidebar"
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+          class="btn btn-ghost btn-square"
           aria-label="Close menu"
         >
           <svg
-            class="h-5 w-5"
+            class="size-5 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -161,109 +163,117 @@
             stroke-linecap="round"
             aria-hidden="true"
           >
-            <path d="m6 6 12 12M18 6 6 18" />
+            <path d="m6 6 12 12M18 6 6 18"></path>
           </svg>
         </button>
       </div>
-      <nav class="flex-1 space-y-1 p-4">
-        <a
-          href="index.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition bg-zinc-900 text-white shadow-sm"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
-          ><span>Dashboard</span></a
-        >
-        <a
-          href="table.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="M3 10h18M9 4v16" /></svg
-          ><span>Data Table</span></a
-        >
-        <a
-          href="form.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
-            <path d="m13.5 6.5 4 4" /></svg
-          ><span>Forms</span></a
-        >
-        <a
-          href="blank.html"
-          class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-          ><svg
-            class="h-5 w-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M6 3h8l4 4v14H6z" />
-            <path d="M14 3v5h5" /></svg
-          ><span>Blank Page</span></a
-        >
+      <nav class="flex-1 overflow-y-auto p-2" aria-label="Main navigation">
+        <!-- Move menu-active and aria-current to this page's link. -->
+        <ul class="menu w-full gap-1">
+          <li>
+            <a href="index.html" class="menu-active" aria-current="page">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="table.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M9 4v16"></path>
+              </svg>
+              <span>Data Table</span>
+            </a>
+          </li>
+          <li>
+            <a href="form.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                <path d="m13.5 6.5 4 4"></path>
+              </svg>
+              <span>Forms</span>
+            </a>
+          </li>
+          <li>
+            <a href="blank.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h8l4 4v14H6z"></path>
+                <path d="M14 3v5h5"></path>
+              </svg>
+              <span>Blank Page</span>
+            </a>
+          </li>
+        </ul>
       </nav>
-      <div class="border-t border-zinc-200 p-4">
+      <div class="border-t border-base-300 p-4">
         <div class="flex items-center gap-3 rounded-xl p-2">
           <div
-            class="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-100 text-xs font-semibold"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
           >
             AD
           </div>
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-medium">Admin User</p>
-            <p class="truncate text-xs text-zinc-500">admin@example.com</p>
+            <p class="truncate text-xs text-base-content/60">admin@example.com</p>
           </div>
         </div>
       </div>
     </aside>
     <div class="min-h-screen lg:pl-64">
+      <!-- Topbar -->
       <header
-        class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-zinc-200 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-8"
+        class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8"
       >
         <div class="flex min-w-0 items-center gap-3">
           <button
             id="openSidebar"
             type="button"
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 lg:hidden"
+            class="btn btn-ghost btn-square shrink-0 lg:hidden"
             aria-label="Open menu"
           >
             <svg
-              class="h-5 w-5"
+              class="size-5 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -271,26 +281,20 @@
               stroke-linecap="round"
               aria-hidden="true"
             >
-              <path d="M4 6h16M4 12h16M4 18h16" />
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
           </button>
           <div class="min-w-0">
-            <h1 class="truncate text-sm font-semibold sm:text-base">
-              Dashboard
-            </h1>
-            <p class="hidden truncate text-xs text-zinc-500 sm:block">
+            <h1 class="truncate text-sm font-semibold sm:text-base">Dashboard</h1>
+            <p class="hidden truncate text-xs text-base-content/60 sm:block">
               Simple reusable admin layout
             </p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950"
-            aria-label="Notifications"
-          >
+          <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications">
             <svg
-              class="h-5 w-5"
+              class="size-5 shrink-0"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -299,15 +303,13 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-              <path d="M10 21h4" />
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
             </svg>
           </button>
-          <a
-            href="form.html"
-            class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800"
-            ><svg
-              class="h-4 w-4"
+          <a href="form.html" class="btn btn-neutral" aria-label="New record">
+            <svg
+              class="size-4"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -315,163 +317,136 @@
               stroke-linecap="round"
               aria-hidden="true"
             >
-              <path d="M12 5v14M5 12h14" /></svg
-            ><span class="hidden sm:inline">New</span></a
-          >
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span class="hidden sm:inline">New</span>
+          </a>
         </div>
       </header>
+      <!-- Page content: customize this section for each screen -->
       <main class="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
         <div class="space-y-8">
-          <div
-            class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
-          >
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-sm text-zinc-500">Overview</p>
-              <h2 class="mt-1 text-2xl font-semibold tracking-tight">
-                Welcome back
-              </h2>
+              <p class="text-sm text-base-content/60">Overview</p>
+              <h2 class="mt-1 text-2xl font-semibold tracking-tight">Welcome back</h2>
             </div>
             <div class="flex gap-2">
-              <button
-                class="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium hover:bg-zinc-50"
-              >
-                Export</button
-              ><a
-                href="form.html"
-                class="rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800"
-                >Create</a
-              >
+              <button class="btn btn-outline">Export</button>
+              <a href="form.html" class="btn btn-neutral">Create</a>
             </div>
           </div>
+          <!-- Summary cards: Tailwind controls the grid; daisyUI styles each card -->
           <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <article class="rounded-2xl border border-zinc-200 bg-white p-5">
-              <p class="text-sm text-zinc-500">Total Users</p>
-              <div class="mt-2 flex items-end justify-between">
-                <p class="text-3xl font-semibold">1,248</p>
-                <span
-                  class="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700"
-                  >+12%</span
-                >
+            <article class="card card-border bg-base-100">
+              <div class="card-body gap-0">
+                <p class="text-sm text-base-content/60">Total Users</p>
+                <div class="mt-2 flex items-end justify-between">
+                  <p class="text-3xl font-semibold">1,248</p>
+                  <span class="badge badge-soft badge-success badge-sm">+12%</span>
+                </div>
               </div>
             </article>
-            <article class="rounded-2xl border border-zinc-200 bg-white p-5">
-              <p class="text-sm text-zinc-500">Orders</p>
-              <div class="mt-2 flex items-end justify-between">
-                <p class="text-3xl font-semibold">342</p>
-                <span
-                  class="rounded-full bg-sky-50 px-2 py-1 text-xs text-sky-700"
-                  >+8%</span
-                >
+            <article class="card card-border bg-base-100">
+              <div class="card-body gap-0">
+                <p class="text-sm text-base-content/60">Orders</p>
+                <div class="mt-2 flex items-end justify-between">
+                  <p class="text-3xl font-semibold">342</p>
+                  <span class="badge badge-soft badge-info badge-sm">+8%</span>
+                </div>
               </div>
             </article>
-            <article class="rounded-2xl border border-zinc-200 bg-white p-5">
-              <p class="text-sm text-zinc-500">Revenue</p>
-              <div class="mt-2 flex items-end justify-between">
-                <p class="text-3xl font-semibold">$12.4k</p>
-                <span
-                  class="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700"
-                  >+16%</span
-                >
+            <article class="card card-border bg-base-100">
+              <div class="card-body gap-0">
+                <p class="text-sm text-base-content/60">Revenue</p>
+                <div class="mt-2 flex items-end justify-between">
+                  <p class="text-3xl font-semibold">$12.4k</p>
+                  <span class="badge badge-soft badge-success badge-sm">+16%</span>
+                </div>
               </div>
             </article>
-            <article class="rounded-2xl border border-zinc-200 bg-white p-5">
-              <p class="text-sm text-zinc-500">Pending</p>
-              <div class="mt-2 flex items-end justify-between">
-                <p class="text-3xl font-semibold">24</p>
-                <span
-                  class="rounded-full bg-amber-50 px-2 py-1 text-xs text-amber-700"
-                  >Review</span
-                >
+            <article class="card card-border bg-base-100">
+              <div class="card-body gap-0">
+                <p class="text-sm text-base-content/60">Pending</p>
+                <div class="mt-2 flex items-end justify-between">
+                  <p class="text-3xl font-semibold">24</p>
+                  <span class="badge badge-soft badge-warning badge-sm">Review</span>
+                </div>
               </div>
             </article>
           </section>
           <section class="grid gap-6 xl:grid-cols-3">
-            <div
-              class="overflow-hidden rounded-2xl border border-zinc-200 bg-white xl:col-span-2"
-            >
-              <div
-                class="flex items-center justify-between border-b border-zinc-200 px-5 py-4"
-              >
+            <div class="card card-border min-w-0 overflow-hidden bg-base-100 xl:col-span-2">
+              <div class="flex items-center justify-between border-b border-base-300 px-5 py-4">
                 <div>
                   <h3 class="font-semibold">Recent records</h3>
-                  <p class="mt-1 text-xs text-zinc-500">
-                    Example reusable table block
-                  </p>
+                  <p class="mt-1 text-xs text-base-content/60">Example reusable table block</p>
                 </div>
-                <a
-                  href="table.html"
-                  class="text-sm font-medium text-zinc-600 hover:text-zinc-950"
-                  >View all</a
-                >
+                <a href="table.html" class="link link-hover text-sm">View all</a>
               </div>
               <div class="overflow-x-auto">
-                <table class="w-full text-sm">
-                  <thead class="bg-zinc-50 text-left text-zinc-500">
+                <table class="table">
+                  <thead class="bg-base-200">
                     <tr>
-                      <th class="px-5 py-3 font-medium">Name</th>
-                      <th class="px-5 py-3 font-medium">Status</th>
-                      <th class="px-5 py-3 font-medium">Date</th>
-                      <th class="px-5 py-3 text-right font-medium">Amount</th>
+                      <th>Name</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th class="text-right">Amount</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-zinc-100">
+                  <tbody>
                     <tr>
-                      <td class="px-5 py-4 font-medium">John Doe</td>
-                      <td class="px-5 py-4">
-                        <span
-                          class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700"
-                          >Active</span
-                        >
+                      <td class="font-medium">John Doe</td>
+                      <td>
+                        <span class="badge badge-soft badge-success badge-sm">Active</span>
                       </td>
-                      <td class="px-5 py-4 text-zinc-500">Sep 20, 2026</td>
-                      <td class="px-5 py-4 text-right">$120.00</td>
+                      <td class="text-base-content/60">Sep 20, 2026</td>
+                      <td class="text-right">$120.00</td>
                     </tr>
                     <tr>
-                      <td class="px-5 py-4 font-medium">Mia Chen</td>
-                      <td class="px-5 py-4">
-                        <span
-                          class="rounded-full bg-amber-50 px-2.5 py-1 text-xs text-amber-700"
-                          >Pending</span
-                        >
+                      <td class="font-medium">Mia Chen</td>
+                      <td>
+                        <span class="badge badge-soft badge-warning badge-sm">Pending</span>
                       </td>
-                      <td class="px-5 py-4 text-zinc-500">Sep 19, 2026</td>
-                      <td class="px-5 py-4 text-right">$84.00</td>
+                      <td class="text-base-content/60">Sep 19, 2026</td>
+                      <td class="text-right">$84.00</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
-            <div class="rounded-2xl border border-zinc-200 bg-white p-5">
-              <h3 class="font-semibold">Quick actions</h3>
-              <div class="mt-5 space-y-3">
-                <a
-                  href="form.html"
-                  class="block rounded-xl border border-zinc-200 p-4 hover:bg-zinc-50"
-                  ><p class="text-sm font-medium">Create new record</p>
-                  <p class="mt-1 text-xs text-zinc-500">
-                    Open the general form template.
-                  </p></a
-                ><a
-                  href="table.html"
-                  class="block rounded-xl border border-zinc-200 p-4 hover:bg-zinc-50"
-                  ><p class="text-sm font-medium">Manage records</p>
-                  <p class="mt-1 text-xs text-zinc-500">
-                    Open the table template.
-                  </p></a
-                ><a
-                  href="blank.html"
-                  class="block rounded-xl border border-zinc-200 p-4 hover:bg-zinc-50"
-                  ><p class="text-sm font-medium">Start a new page</p>
-                  <p class="mt-1 text-xs text-zinc-500">
-                    Use the blank starter screen.
-                  </p></a
-                >
+            <div class="card card-border bg-base-100">
+              <div class="card-body">
+                <h3 class="card-title text-base">Quick actions</h3>
+                <ul class="menu w-full gap-2 p-0">
+                  <li>
+                    <a href="form.html" class="block">
+                      <p class="text-sm font-medium">Create new record</p>
+                      <p class="mt-1 text-xs text-base-content/60">
+                        Open the general form template.
+                      </p>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="table.html" class="block">
+                      <p class="text-sm font-medium">Manage records</p>
+                      <p class="mt-1 text-xs text-base-content/60">Open the table template.</p>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="blank.html" class="block">
+                      <p class="text-sm font-medium">Start a new page</p>
+                      <p class="mt-1 text-xs text-base-content/60">Use the blank starter screen.</p>
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
           </section>
         </div>
       </main>
     </div>
+    <!-- Mobile sidebar: open button, close button, backdrop, and Escape key -->
     <script>
       (function () {
         const panel = document.getElementById("mobileSidebar");
