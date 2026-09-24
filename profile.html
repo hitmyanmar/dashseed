@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- daisyUI components + Tailwind layout utilities (no build step) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <title>Edit Profile - AdminKit</title>
+  </head>
+  <body class="bg-base-200 font-sans text-base-content antialiased">
+    <!-- Desktop sidebar -->
+    <aside
+      class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-base-300 bg-base-100 lg:flex"
+    >
+      <div class="flex h-16 items-center border-b border-base-300 px-6">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral text-sm font-bold text-neutral-content"
+          >
+            A
+          </span>
+          <span>AdminKit</span>
+        </a>
+      </div>
+      <nav class="flex-1 overflow-y-auto p-2" aria-label="Main navigation">
+        <!-- The current page is marked in the account dropdown below. -->
+        <ul class="menu w-full gap-1">
+          <li>
+            <a href="index.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="table.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M9 4v16"></path>
+              </svg>
+              <span>Data Table</span>
+            </a>
+          </li>
+          <li>
+            <a href="form.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                <path d="m13.5 6.5 4 4"></path>
+              </svg>
+              <span>Forms</span>
+            </a>
+          </li>
+          <li>
+            <a href="blank.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h8l4 4v14H6z"></path>
+                <path d="M14 3v5h5"></path>
+              </svg>
+              <span>Blank Page</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="border-t border-base-300 p-4">
+        <!-- Account dropdown: native details handles opening and closing. -->
+        <details class="dropdown dropdown-top w-full" data-account-menu>
+          <summary class="btn btn-ghost h-auto w-full justify-start gap-3 p-2 text-left">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+              aria-hidden="true"
+            >
+              AD
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-medium">Admin User</span>
+              <span class="block truncate text-xs font-normal text-base-content/60">
+                admin@example.com
+              </span>
+            </span>
+            <svg
+              class="size-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+            </svg>
+          </summary>
+          <ul
+            class="dropdown-content menu z-10 mb-2 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+            aria-label="Account actions"
+          >
+            <!-- Edit profile opens the profile page; Log out is a UI placeholder. -->
+            <li>
+              <a href="profile.html" class="menu-active" aria-current="page">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                  <path d="m13.5 6.5 4 4" />
+                </svg>
+                Edit profile
+              </a>
+            </li>
+            <li>
+              <button type="button" class="text-error">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 4H5v16h4M13 8l4 4-4 4M9 12h12" />
+                </svg>
+                Log out
+              </button>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Mobile sidebar -->
+    <div
+      id="sidebarBackdrop"
+      class="fixed inset-0 z-40 hidden bg-zinc-950/30 lg:hidden"
+      aria-hidden="true"
+    ></div>
+    <aside
+      id="mobileSidebar"
+      class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-base-300 bg-base-100 transition-transform duration-200 lg:hidden"
+    >
+      <div class="flex h-16 items-center justify-between border-b border-base-300 px-5">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral text-sm font-bold text-neutral-content"
+          >
+            A
+          </span>
+          <span>AdminKit</span>
+        </a>
+        <button
+          id="closeSidebar"
+          type="button"
+          class="btn btn-ghost btn-square"
+          aria-label="Close menu"
+        >
+          <svg
+            class="size-5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="flex-1 overflow-y-auto p-2" aria-label="Main navigation">
+        <!-- The current page is marked in the account dropdown below. -->
+        <ul class="menu w-full gap-1">
+          <li>
+            <a href="index.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="table.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M9 4v16"></path>
+              </svg>
+              <span>Data Table</span>
+            </a>
+          </li>
+          <li>
+            <a href="form.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                <path d="m13.5 6.5 4 4"></path>
+              </svg>
+              <span>Forms</span>
+            </a>
+          </li>
+          <li>
+            <a href="blank.html">
+              <svg
+                class="size-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h8l4 4v14H6z"></path>
+                <path d="M14 3v5h5"></path>
+              </svg>
+              <span>Blank Page</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="border-t border-base-300 p-4">
+        <!-- Account dropdown: native details handles opening and closing. -->
+        <details class="dropdown dropdown-top w-full" data-account-menu>
+          <summary class="btn btn-ghost h-auto w-full justify-start gap-3 p-2 text-left">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+              aria-hidden="true"
+            >
+              AD
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-medium">Admin User</span>
+              <span class="block truncate text-xs font-normal text-base-content/60">
+                admin@example.com
+              </span>
+            </span>
+            <svg
+              class="size-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+            </svg>
+          </summary>
+          <ul
+            class="dropdown-content menu z-10 mb-2 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+            aria-label="Account actions"
+          >
+            <!-- Edit profile opens the profile page; Log out is a UI placeholder. -->
+            <li>
+              <a href="profile.html" class="menu-active" aria-current="page">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                  <path d="m13.5 6.5 4 4" />
+                </svg>
+                Edit profile
+              </a>
+            </li>
+            <li>
+              <button type="button" class="text-error">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 4H5v16h4M13 8l4 4-4 4M9 12h12" />
+                </svg>
+                Log out
+              </button>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+    <div class="min-h-screen lg:pl-64">
+      <!-- Topbar -->
+      <header
+        class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8"
+      >
+        <div class="flex min-w-0 items-center gap-3">
+          <button
+            id="openSidebar"
+            type="button"
+            class="btn btn-ghost btn-square shrink-0 lg:hidden"
+            aria-label="Open menu"
+          >
+            <svg
+              class="size-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="truncate text-sm font-semibold sm:text-base">Edit Profile</h1>
+            <p class="hidden truncate text-xs text-base-content/60 sm:block">Manage your account</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications">
+            <svg
+              class="size-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M10 21h4"></path>
+            </svg>
+          </button>
+          <a href="form.html" class="btn btn-neutral" aria-label="New record">
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span class="hidden sm:inline">New</span>
+          </a>
+        </div>
+      </header>
+      <!-- Page content: customize this section for each screen -->
+      <main class="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
+        <div>
+          <p class="text-sm text-base-content/60">Account settings</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight">Edit profile</h2>
+          <p class="mt-2 text-sm text-base-content/60">
+            Manage your personal information and password.
+          </p>
+          <p class="mt-2 text-xs text-base-content/60">
+            Demo page: changes are not saved or sent to a server.
+          </p>
+        </div>
+
+        <!-- Profile form: connect its submit handler to your backend when ready. -->
+        <form id="profileForm" method="post" class="space-y-6">
+          <div class="grid items-start gap-6 md:grid-cols-3">
+            <!-- The selected photo is previewed only in this browser tab. -->
+            <section class="card card-border min-w-0 bg-base-100" aria-labelledby="photoHeading">
+              <div class="card-body gap-5">
+                <h3 id="photoHeading" class="card-title text-base">Profile photo</h3>
+                <div class="flex flex-col items-center gap-3 py-2">
+                  <div
+                    class="flex size-24 items-center justify-center overflow-hidden rounded-full bg-base-200"
+                  >
+                    <span id="photoInitials" class="text-3xl font-semibold" aria-hidden="true">
+                      AD
+                    </span>
+                    <img
+                      id="photoPreview"
+                      class="size-full object-cover"
+                      alt="Profile photo preview"
+                      hidden
+                    />
+                  </div>
+                  <div class="text-center">
+                    <p class="font-semibold">Admin User</p>
+                    <span class="badge badge-soft badge-neutral badge-sm mt-2">Administrator</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="profilePhoto" class="label mb-2">Profile photo</label>
+                  <input
+                    id="profilePhoto"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    class="file-input file-input-sm w-full min-w-0"
+                    aria-describedby="photoHelp photoError"
+                  />
+                  <p id="photoHelp" class="mt-2 text-xs text-base-content/60">
+                    PNG, JPG, or WebP. Maximum 2 MB.
+                  </p>
+                  <p id="photoError" class="mt-2 text-sm text-error" role="alert"></p>
+                </div>
+                <button
+                  id="removePhoto"
+                  type="button"
+                  class="btn btn-outline btn-sm w-full"
+                  disabled
+                >
+                  Remove photo
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="card card-border min-w-0 bg-base-100 md:col-span-2"
+              aria-labelledby="detailsHeading"
+            >
+              <div class="card-body gap-5">
+                <div>
+                  <h3 id="detailsHeading" class="card-title text-base">Personal information</h3>
+                  <p class="mt-1 text-sm text-base-content/60">
+                    Update your name and contact details.
+                  </p>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="firstName" class="label mb-2">First name</label>
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      class="input w-full"
+                      autocomplete="given-name"
+                      value="Admin"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="lastName" class="label mb-2">Last name</label>
+                    <input
+                      id="lastName"
+                      name="lastName"
+                      class="input w-full"
+                      autocomplete="family-name"
+                      value="User"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="profileEmail" class="label mb-2">Email address</label>
+                    <input
+                      id="profileEmail"
+                      name="email"
+                      type="email"
+                      class="input w-full"
+                      autocomplete="email"
+                      value="admin@example.com"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="phone" class="label mb-2">Phone number</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      class="input w-full"
+                      autocomplete="tel"
+                      placeholder="Enter your phone number"
+                    />
+                  </div>
+                  <div>
+                    <label for="jobTitle" class="label mb-2">Job title</label>
+                    <input
+                      id="jobTitle"
+                      name="jobTitle"
+                      class="input w-full"
+                      autocomplete="organization-title"
+                      placeholder="e.g. Project manager"
+                    />
+                  </div>
+                  <div>
+                    <label for="company" class="label mb-2">Company</label>
+                    <input
+                      id="company"
+                      name="company"
+                      class="input w-full"
+                      autocomplete="organization"
+                      placeholder="Your company"
+                    />
+                  </div>
+                  <div>
+                    <label for="city" class="label mb-2">City</label>
+                    <input
+                      id="city"
+                      name="city"
+                      class="input w-full"
+                      autocomplete="address-level2"
+                      placeholder="Your city"
+                    />
+                  </div>
+                  <div>
+                    <label for="country" class="label mb-2">Country</label>
+                    <input
+                      id="country"
+                      name="country"
+                      class="input w-full"
+                      autocomplete="country-name"
+                      placeholder="Your country"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label for="bio" class="label mb-2">Bio</label>
+                  <textarea
+                    id="bio"
+                    name="bio"
+                    rows="4"
+                    maxlength="300"
+                    class="textarea w-full"
+                    placeholder="Tell us a little about yourself..."
+                    aria-describedby="bioHelp"
+                  ></textarea>
+                  <p id="bioHelp" class="mt-2 text-xs text-base-content/60">
+                    A short introduction. Maximum 300 characters.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p id="profileStatus" role="status" class="text-sm text-base-content/60"></p>
+            <div class="flex justify-end gap-3">
+              <a href="index.html" class="btn btn-outline">Cancel</a>
+              <button type="submit" class="btn btn-neutral">Save changes</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Separate password form: leave these fields empty unless changing a password. -->
+        <section class="card card-border bg-base-100" aria-labelledby="passwordHeading">
+          <form id="passwordForm" method="post" class="card-body gap-5">
+            <div>
+              <h3 id="passwordHeading" class="card-title text-base">Change password</h3>
+              <p class="mt-1 text-sm text-base-content/60">
+                Enter your current password and choose a new one.
+              </p>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="currentPassword" class="label mb-2">Current password</label>
+                <input
+                  id="currentPassword"
+                  type="password"
+                  class="input w-full"
+                  autocomplete="current-password"
+                  placeholder="Enter current password"
+                  required
+                />
+              </div>
+              <div>
+                <label for="newPassword" class="label mb-2">New password</label>
+                <input
+                  id="newPassword"
+                  type="password"
+                  class="input w-full"
+                  autocomplete="new-password"
+                  minlength="8"
+                  placeholder="Enter new password"
+                  aria-describedby="passwordHelp"
+                  required
+                />
+                <p id="passwordHelp" class="mt-2 text-xs text-base-content/60">
+                  Use at least 8 characters.
+                </p>
+              </div>
+              <div>
+                <label for="confirmPassword" class="label mb-2">Confirm new password</label>
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  class="input w-full"
+                  autocomplete="new-password"
+                  placeholder="Repeat new password"
+                  required
+                />
+              </div>
+            </div>
+            <div
+              class="flex flex-col gap-3 border-t border-base-300 pt-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p id="passwordStatus" role="status" class="text-sm text-base-content/60"></p>
+              <button type="submit" class="btn btn-outline self-end">Update password</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+    <!-- Mobile sidebar and account dropdown interactions -->
+    <script>
+      (function () {
+        const panel = document.getElementById("mobileSidebar");
+        const backdrop = document.getElementById("sidebarBackdrop");
+        const openBtn = document.getElementById("openSidebar");
+        const closeBtn = document.getElementById("closeSidebar");
+        const accountMenus = document.querySelectorAll("[data-account-menu]");
+        function openMenu() {
+          panel.classList.remove("-translate-x-full");
+          backdrop.classList.remove("hidden");
+          document.body.classList.add("overflow-hidden");
+        }
+        function closeMenu() {
+          accountMenus.forEach((menu) => {
+            menu.open = false;
+          });
+          panel.classList.add("-translate-x-full");
+          backdrop.classList.add("hidden");
+          document.body.classList.remove("overflow-hidden");
+        }
+        openBtn?.addEventListener("click", openMenu);
+        closeBtn?.addEventListener("click", closeMenu);
+        backdrop?.addEventListener("click", closeMenu);
+        // Dismiss the account dropdown after an outside click or action selection.
+        document.addEventListener("click", (event) => {
+          accountMenus.forEach((menu) => {
+            if (!menu.contains(event.target)) {
+              menu.open = false;
+            } else if (event.target.closest("button")) {
+              menu.open = false;
+              menu.querySelector("summary").focus();
+            }
+          });
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          const openAccountMenu = [...accountMenus].find((menu) => menu.open);
+          if (openAccountMenu) {
+            openAccountMenu.open = false;
+            openAccountMenu.querySelector("summary").focus();
+            return;
+          }
+          closeMenu();
+        });
+      })();
+    </script>
+
+    <!-- Profile demo: preview a local photo and validate forms; nothing is persisted. -->
+    <script>
+      (function () {
+        const photo = document.getElementById("profilePhoto");
+        const preview = document.getElementById("photoPreview");
+        const initials = document.getElementById("photoInitials");
+        const photoError = document.getElementById("photoError");
+        const removePhoto = document.getElementById("removePhoto");
+        let photoUrl = null;
+
+        function clearPhoto() {
+          if (photoUrl) URL.revokeObjectURL(photoUrl);
+          photoUrl = null;
+          preview.hidden = true;
+          preview.removeAttribute("src");
+          initials.hidden = false;
+          photo.value = "";
+          removePhoto.disabled = true;
+          photoError.textContent = "";
+        }
+        photo.addEventListener("change", () => {
+          const file = photo.files[0];
+          if (!file) return;
+          photoError.textContent = "";
+          if (
+            !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+            file.size > 2 * 1024 * 1024
+          ) {
+            photoError.textContent = "Choose a PNG, JPG, or WebP image no larger than 2 MB.";
+            photo.value = "";
+            return;
+          }
+          if (photoUrl) URL.revokeObjectURL(photoUrl);
+          photoUrl = URL.createObjectURL(file);
+          preview.src = photoUrl;
+          preview.hidden = false;
+          initials.hidden = true;
+          removePhoto.disabled = false;
+        });
+        preview.addEventListener("error", () => {
+          clearPhoto();
+          photoError.textContent = "This image could not be opened. Please choose another photo.";
+        });
+        removePhoto.addEventListener("click", clearPhoto);
+
+        document.getElementById("profileForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          document.getElementById("profileStatus").textContent =
+            "Demo only: your changes have not been saved.";
+        });
+        const passwordForm = document.getElementById("passwordForm");
+        const newPassword = document.getElementById("newPassword");
+        const confirmPassword = document.getElementById("confirmPassword");
+        function validatePasswords() {
+          confirmPassword.setCustomValidity(
+            confirmPassword.value && newPassword.value !== confirmPassword.value
+              ? "Passwords do not match."
+              : "",
+          );
+        }
+        newPassword.addEventListener("input", validatePasswords);
+        confirmPassword.addEventListener("input", validatePasswords);
+        passwordForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          validatePasswords();
+          if (!passwordForm.reportValidity()) return;
+          document.getElementById("passwordStatus").textContent =
+            "Demo only: your password has not been changed.";
+          passwordForm.reset();
+          confirmPassword.setCustomValidity("");
+        });
+      })();
+    </script>
+  </body>
+</html>

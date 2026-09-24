@@ -19,6 +19,7 @@ your editor's local preview server if you prefer.
 | `index.html` | Dashboard with summary cards, recent records, and quick actions |
 | `table.html` | Sample table with search, filter, checkboxes, and pagination controls |
 | `form.html` | General create/edit form |
+| `profile.html` | Edit profile with a photo preview, personal information, and password form |
 | `blank.html` | Starter page to copy when adding a screen |
 
 Every page has a desktop sidebar, mobile sidebar, sticky topbar, and user footer.
@@ -98,9 +99,28 @@ classes. Click the name again, click outside, select an action, or press Escape
 to close it. On mobile, Escape closes the account dropdown first; another Escape
 closes the sidebar.
 
-The two action buttons are UI placeholders. Connect them to your profile screen
-and authentication logic when adding a backend. They do not edit data or end a
-session yet. Update both sidebar copies on every page when wiring them up.
+**Edit profile** opens `profile.html`. **Log out** remains a UI placeholder;
+connect it to your authentication logic when adding a backend. Update both
+sidebar copies on every page when wiring it up.
+
+## Edit profile page
+
+Open `profile.html` directly or choose **Edit profile** from the account dropdown.
+Its active link appears in the account dropdown instead of the main navigation.
+
+- Personal information includes name, email, phone, job title, company, city,
+  country, and a short bio. Name and email fields use native browser validation.
+- Select a PNG, JPG, or WebP photo up to 2 MB to preview it in the page. **Remove
+  photo** restores the initials. The file is never uploaded.
+- The separate password form checks required fields, a minimum of 8 characters
+  for the new password, and matching confirmation. It does not verify the current
+  password against an account.
+- **Save changes** and **Update password** show demo feedback. No data is sent or
+  stored; reloading restores the sample profile. Password fields clear after a
+  valid demo submission. **Cancel** returns to the dashboard.
+
+The page's second inline script handles these demo interactions. Replace the
+submit handlers with your backend integration when implementing real accounts.
 
 ## Add a page
 
@@ -112,7 +132,7 @@ session yet. Update both sidebar copies on every page when wiring them up.
 
 The shared layout is copied into each file intentionally, so each page can be
 opened and edited on its own. A common sidebar or topbar change needs to be made
-in all four files.
+in all five HTML files.
 
 ## Theme and font
 
@@ -144,7 +164,7 @@ CSS-based theme syntax in each page:
   behavior.
 - Records and statistics are sample content. Search, status filtering, select
   all, pagination, notifications, and export are UI placeholders.
-- The form has no save handler or backend. Submitting it uses the browser's
+- The general form (`form.html`) has no save handler or backend. Submitting it uses the browser's
   default form submission; it does not save a record. Edit links open the same
   empty form and do not load record data.
 
