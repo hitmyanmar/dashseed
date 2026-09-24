@@ -25,6 +25,28 @@ your editor's local preview server if you prefer.
 Every page has a desktop sidebar, mobile sidebar, sticky topbar, and user footer.
 Icons are inline SVG, so no icon library is needed.
 
+## JavaScript files
+
+| File | Used by | Purpose |
+| --- | --- | --- |
+| `assets/js/app.js` | Every HTML page | Mobile sidebar, scroll locking, and account dropdown dismissal |
+| `assets/js/profile.js` | `profile.html` only | Local photo preview and removal |
+
+Scripts load at the bottom of the page, after the HTML they interact with:
+
+```html
+<script src="assets/js/app.js"></script>
+<!-- Include this second script only on the profile page. -->
+<script src="assets/js/profile.js"></script>
+```
+
+Edit `app.js` once to update shared behavior across all pages. Keep the sidebar
+element IDs and `data-account-menu` attributes when customizing the markup.
+Copying `blank.html` keeps the shared script reference for a new page.
+
+These are ordinary scripts: no modules, bundler, or local server are required.
+Keep the `assets` folder alongside the HTML files when copying the template.
+
 ## How the styling works
 
 Use **daisyUI for components** and **Tailwind for layout**:
@@ -110,17 +132,14 @@ Its active link appears in the account dropdown instead of the main navigation.
 
 - Personal information includes name, email, phone, job title, company, city,
   country, and a short bio. Name and email fields use native browser validation.
-- Select a PNG, JPG, or WebP photo up to 2 MB to preview it in the page. **Remove
-  photo** restores the initials. The file is never uploaded.
-- The separate password form checks required fields, a minimum of 8 characters
-  for the new password, and matching confirmation. It does not verify the current
-  password against an account.
-- **Save changes** and **Update password** show demo feedback. No data is sent or
-  stored; reloading restores the sample profile. Password fields clear after a
-  valid demo submission. **Cancel** returns to the dashboard.
-
-The page's second inline script handles these demo interactions. Replace the
-submit handlers with your backend integration when implementing real accounts.
+- Select a PNG, JPG, or WebP photo to preview it in the page. **Remove photo**
+  restores the initials. `assets/js/profile.js` only handles this local preview;
+  it does not upload the file.
+- The separate password form uses native HTML validation for required fields and
+  a minimum of 8 characters. Matching passwords and verifying the current
+  password belong in your PHP or Laravel validation.
+- **Save changes** and **Update password** are normal submit buttons ready for
+  backend form actions. **Cancel** returns to the dashboard.
 
 ## Add a page
 
@@ -158,8 +177,8 @@ CSS-based theme syntax in each page:
 ## What works and what is a placeholder
 
 - Page navigation and the mobile menu work. Open it with the menu button; close
-  it with the close button, backdrop, or Escape key. The small inline script at
-  the bottom of each page handles this and locks background scrolling.
+  it with the close button, backdrop, or Escape key. `assets/js/app.js` handles
+  this and locks background scrolling.
 - Inputs, selects, radio buttons, and individual checkboxes use native browser
   behavior.
 - Records and statistics are sample content. Search, status filtering, select

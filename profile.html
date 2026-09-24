@@ -448,7 +448,7 @@
             Manage your personal information and password.
           </p>
           <p class="mt-2 text-xs text-base-content/60">
-            Demo page: changes are not saved or sent to a server.
+            Connect these forms to your PHP or Laravel backend.
           </p>
         </div>
 
@@ -482,15 +482,15 @@
                   <label for="profilePhoto" class="label mb-2">Profile photo</label>
                   <input
                     id="profilePhoto"
+                    name="photo"
                     type="file"
                     accept="image/png,image/jpeg,image/webp"
                     class="file-input file-input-sm w-full min-w-0"
-                    aria-describedby="photoHelp photoError"
+                    aria-describedby="photoHelp"
                   />
                   <p id="photoHelp" class="mt-2 text-xs text-base-content/60">
                     PNG, JPG, or WebP. Maximum 2 MB.
                   </p>
-                  <p id="photoError" class="mt-2 text-sm text-error" role="alert"></p>
                 </div>
                 <button
                   id="removePhoto"
@@ -619,9 +619,7 @@
               </div>
             </section>
           </div>
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p id="profileStatus" role="status" class="text-sm text-base-content/60"></p>
-            <div class="flex justify-end gap-3">
+          <div class="flex justify-end gap-3">
               <a href="index.html" class="btn btn-outline">Cancel</a>
               <button type="submit" class="btn btn-neutral">Save changes</button>
             </div>
@@ -642,6 +640,7 @@
                 <label for="currentPassword" class="label mb-2">Current password</label>
                 <input
                   id="currentPassword"
+                  name="current_password"
                   type="password"
                   class="input w-full"
                   autocomplete="current-password"
@@ -653,6 +652,7 @@
                 <label for="newPassword" class="label mb-2">New password</label>
                 <input
                   id="newPassword"
+                  name="password"
                   type="password"
                   class="input w-full"
                   autocomplete="new-password"
@@ -669,6 +669,7 @@
                 <label for="confirmPassword" class="label mb-2">Confirm new password</label>
                 <input
                   id="confirmPassword"
+                  name="password_confirmation"
                   type="password"
                   class="input w-full"
                   autocomplete="new-password"
@@ -677,136 +678,17 @@
                 />
               </div>
             </div>
-            <div
-              class="flex flex-col gap-3 border-t border-base-300 pt-5 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <p id="passwordStatus" role="status" class="text-sm text-base-content/60"></p>
-              <button type="submit" class="btn btn-outline self-end">Update password</button>
+            <div class="flex justify-end border-t border-base-300 pt-5">
+              <button type="submit" class="btn btn-outline">Update password</button>
             </div>
           </form>
         </section>
       </main>
     </div>
     <!-- Mobile sidebar and account dropdown interactions -->
-    <script>
-      (function () {
-        const panel = document.getElementById("mobileSidebar");
-        const backdrop = document.getElementById("sidebarBackdrop");
-        const openBtn = document.getElementById("openSidebar");
-        const closeBtn = document.getElementById("closeSidebar");
-        const accountMenus = document.querySelectorAll("[data-account-menu]");
-        function openMenu() {
-          panel.classList.remove("-translate-x-full");
-          backdrop.classList.remove("hidden");
-          document.body.classList.add("overflow-hidden");
-        }
-        function closeMenu() {
-          accountMenus.forEach((menu) => {
-            menu.open = false;
-          });
-          panel.classList.add("-translate-x-full");
-          backdrop.classList.add("hidden");
-          document.body.classList.remove("overflow-hidden");
-        }
-        openBtn?.addEventListener("click", openMenu);
-        closeBtn?.addEventListener("click", closeMenu);
-        backdrop?.addEventListener("click", closeMenu);
-        // Dismiss the account dropdown after an outside click or action selection.
-        document.addEventListener("click", (event) => {
-          accountMenus.forEach((menu) => {
-            if (!menu.contains(event.target)) {
-              menu.open = false;
-            } else if (event.target.closest("button")) {
-              menu.open = false;
-              menu.querySelector("summary").focus();
-            }
-          });
-        });
-        document.addEventListener("keydown", (event) => {
-          if (event.key !== "Escape") return;
-          const openAccountMenu = [...accountMenus].find((menu) => menu.open);
-          if (openAccountMenu) {
-            openAccountMenu.open = false;
-            openAccountMenu.querySelector("summary").focus();
-            return;
-          }
-          closeMenu();
-        });
-      })();
-    </script>
+    <script src="assets/js/app.js"></script>
 
     <!-- Profile demo: preview a local photo and validate forms; nothing is persisted. -->
-    <script>
-      (function () {
-        const photo = document.getElementById("profilePhoto");
-        const preview = document.getElementById("photoPreview");
-        const initials = document.getElementById("photoInitials");
-        const photoError = document.getElementById("photoError");
-        const removePhoto = document.getElementById("removePhoto");
-        let photoUrl = null;
-
-        function clearPhoto() {
-          if (photoUrl) URL.revokeObjectURL(photoUrl);
-          photoUrl = null;
-          preview.hidden = true;
-          preview.removeAttribute("src");
-          initials.hidden = false;
-          photo.value = "";
-          removePhoto.disabled = true;
-          photoError.textContent = "";
-        }
-        photo.addEventListener("change", () => {
-          const file = photo.files[0];
-          if (!file) return;
-          photoError.textContent = "";
-          if (
-            !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-            file.size > 2 * 1024 * 1024
-          ) {
-            photoError.textContent = "Choose a PNG, JPG, or WebP image no larger than 2 MB.";
-            photo.value = "";
-            return;
-          }
-          if (photoUrl) URL.revokeObjectURL(photoUrl);
-          photoUrl = URL.createObjectURL(file);
-          preview.src = photoUrl;
-          preview.hidden = false;
-          initials.hidden = true;
-          removePhoto.disabled = false;
-        });
-        preview.addEventListener("error", () => {
-          clearPhoto();
-          photoError.textContent = "This image could not be opened. Please choose another photo.";
-        });
-        removePhoto.addEventListener("click", clearPhoto);
-
-        document.getElementById("profileForm").addEventListener("submit", (event) => {
-          event.preventDefault();
-          document.getElementById("profileStatus").textContent =
-            "Demo only: your changes have not been saved.";
-        });
-        const passwordForm = document.getElementById("passwordForm");
-        const newPassword = document.getElementById("newPassword");
-        const confirmPassword = document.getElementById("confirmPassword");
-        function validatePasswords() {
-          confirmPassword.setCustomValidity(
-            confirmPassword.value && newPassword.value !== confirmPassword.value
-              ? "Passwords do not match."
-              : "",
-          );
-        }
-        newPassword.addEventListener("input", validatePasswords);
-        confirmPassword.addEventListener("input", validatePasswords);
-        passwordForm.addEventListener("submit", (event) => {
-          event.preventDefault();
-          validatePasswords();
-          if (!passwordForm.reportValidity()) return;
-          document.getElementById("passwordStatus").textContent =
-            "Demo only: your password has not been changed.";
-          passwordForm.reset();
-          confirmPassword.setCustomValidity("");
-        });
-      })();
-    </script>
+    <script src="assets/js/profile.js"></script>
   </body>
 </html>
