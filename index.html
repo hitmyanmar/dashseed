@@ -115,17 +115,76 @@
         </ul>
       </nav>
       <div class="border-t border-base-300 p-4">
-        <div class="flex items-center gap-3 rounded-xl p-2">
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+        <!-- Account dropdown: native details handles opening and closing. -->
+        <details class="dropdown dropdown-top w-full" data-account-menu>
+          <summary class="btn btn-ghost h-auto w-full justify-start gap-3 p-2 text-left">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+              aria-hidden="true"
+            >
+              AD
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-medium">Admin User</span>
+              <span class="block truncate text-xs font-normal text-base-content/60">
+                admin@example.com
+              </span>
+            </span>
+            <svg
+              class="size-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+            </svg>
+          </summary>
+          <ul
+            class="dropdown-content menu z-10 mb-2 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+            aria-label="Account actions"
           >
-            AD
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium">Admin User</p>
-            <p class="truncate text-xs text-base-content/60">admin@example.com</p>
-          </div>
-        </div>
+            <!-- UI placeholders: connect these buttons to your account logic. -->
+            <li>
+              <button type="button">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                  <path d="m13.5 6.5 4 4" />
+                </svg>
+                Edit profile
+              </button>
+            </li>
+            <li>
+              <button type="button" class="text-error">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 4H5v16h4M13 8l4 4-4 4M9 12h12" />
+                </svg>
+                Log out
+              </button>
+            </li>
+          </ul>
+        </details>
       </div>
     </aside>
 
@@ -247,17 +306,76 @@
         </ul>
       </nav>
       <div class="border-t border-base-300 p-4">
-        <div class="flex items-center gap-3 rounded-xl p-2">
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+        <!-- Account dropdown: native details handles opening and closing. -->
+        <details class="dropdown dropdown-top w-full" data-account-menu>
+          <summary class="btn btn-ghost h-auto w-full justify-start gap-3 p-2 text-left">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+              aria-hidden="true"
+            >
+              AD
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-medium">Admin User</span>
+              <span class="block truncate text-xs font-normal text-base-content/60">
+                admin@example.com
+              </span>
+            </span>
+            <svg
+              class="size-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+            </svg>
+          </summary>
+          <ul
+            class="dropdown-content menu z-10 mb-2 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+            aria-label="Account actions"
           >
-            AD
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium">Admin User</p>
-            <p class="truncate text-xs text-base-content/60">admin@example.com</p>
-          </div>
-        </div>
+            <!-- UI placeholders: connect these buttons to your account logic. -->
+            <li>
+              <button type="button">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                  <path d="m13.5 6.5 4 4" />
+                </svg>
+                Edit profile
+              </button>
+            </li>
+            <li>
+              <button type="button" class="text-error">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 4H5v16h4M13 8l4 4-4 4M9 12h12" />
+                </svg>
+                Log out
+              </button>
+            </li>
+          </ul>
+        </details>
       </div>
     </aside>
     <div class="min-h-screen lg:pl-64">
@@ -446,19 +564,23 @@
         </div>
       </main>
     </div>
-    <!-- Mobile sidebar: open button, close button, backdrop, and Escape key -->
+    <!-- Mobile sidebar and account dropdown interactions -->
     <script>
       (function () {
         const panel = document.getElementById("mobileSidebar");
         const backdrop = document.getElementById("sidebarBackdrop");
         const openBtn = document.getElementById("openSidebar");
         const closeBtn = document.getElementById("closeSidebar");
+        const accountMenus = document.querySelectorAll("[data-account-menu]");
         function openMenu() {
           panel.classList.remove("-translate-x-full");
           backdrop.classList.remove("hidden");
           document.body.classList.add("overflow-hidden");
         }
         function closeMenu() {
+          accountMenus.forEach((menu) => {
+            menu.open = false;
+          });
           panel.classList.add("-translate-x-full");
           backdrop.classList.add("hidden");
           document.body.classList.remove("overflow-hidden");
@@ -466,8 +588,26 @@
         openBtn?.addEventListener("click", openMenu);
         closeBtn?.addEventListener("click", closeMenu);
         backdrop?.addEventListener("click", closeMenu);
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") closeMenu();
+        // Dismiss the account dropdown after an outside click or action selection.
+        document.addEventListener("click", (event) => {
+          accountMenus.forEach((menu) => {
+            if (!menu.contains(event.target)) {
+              menu.open = false;
+            } else if (event.target.closest("button")) {
+              menu.open = false;
+              menu.querySelector("summary").focus();
+            }
+          });
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          const openAccountMenu = [...accountMenus].find((menu) => menu.open);
+          if (openAccountMenu) {
+            openAccountMenu.open = false;
+            openAccountMenu.querySelector("summary").focus();
+            return;
+          }
+          closeMenu();
         });
       })();
     </script>

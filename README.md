@@ -54,6 +54,7 @@ Common component classes used in this project:
 | Table | `table` |
 | Navigation list | `menu w-full` |
 | Current navigation link | `menu-active` |
+| Account dropdown above its trigger | `dropdown dropdown-top` |
 | Card | `card card-border bg-base-100` |
 | Card content / actions | `card-body` / `card-actions` |
 
@@ -86,6 +87,20 @@ manually in each page; daisyUI does not detect the URL for you.
 Each page has **two navigation copies**: desktop and mobile. Update both when
 changing menu links or the active item. `aria-current="page"` also identifies
 the current link to assistive technology.
+
+## Account dropdown
+
+Click **Admin User** at the bottom of either sidebar to open **Edit profile** and
+**Log out**. The dropdown opens upward so it stays inside the screen.
+
+It uses native `<details>` and `<summary>` with daisyUI's `dropdown` and `menu`
+classes. Click the name again, click outside, select an action, or press Escape
+to close it. On mobile, Escape closes the account dropdown first; another Escape
+closes the sidebar.
+
+The two action buttons are UI placeholders. Connect them to your profile screen
+and authentication logic when adding a backend. They do not edit data or end a
+session yet. Update both sidebar copies on every page when wiring them up.
 
 ## Add a page
 
