@@ -43,7 +43,7 @@ only `profile.html` also uses `assets/js/profile.js`.
 | --- | --- |
 | `index.html` | Dashboard with summary cards, recent records, and quick actions |
 | `table.html` | Sample table with search, filter, checkboxes, and pagination controls |
-| `form.html` | General create/edit form |
+| `form.html` | General create/edit form with image upload, checkboxes, radio buttons, and common fields |
 | `profile.html` | Edit profile with a photo preview, personal information, and password form |
 | `blank.html` | Starter page to copy when adding an admin screen |
 | `login.html` | Login form with email, password, and remember-me fields |
@@ -149,6 +149,7 @@ Common component classes used in this project:
 | Text input | `input w-full` |
 | Select | `select w-full` |
 | Textarea | `textarea w-full` |
+| File input | `file-input w-full` |
 | Checkbox / radio | `checkbox checkbox-sm` / `radio radio-sm` |
 | Success badge | `badge badge-soft badge-success badge-sm` |
 | Warning badge | `badge badge-soft badge-warning badge-sm` |
