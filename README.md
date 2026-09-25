@@ -1,145 +1,114 @@
-# AdminKit - Tailwind CSS + daisyUI Starter
+# 🌱 DashSeed
 
-A beginner-friendly admin template made with plain HTML, **Tailwind CSS 4**,
-and **daisyUI 5**. The required CSS and JavaScript files are stored locally, so
-there is no npm install, CLI, build step, or internet connection required.
+**A simple, beginner-friendly admin dashboard starter built with Tailwind CSS 4 and daisyUI 5.**
 
-## Get started
+DashSeed is designed for students, beginners, teachers, and small projects that
+need a clean admin dashboard without complicated setup. Download the project,
+open `index.html`, and start editing.
 
-1. Open `index.html` in a modern browser.
-2. Edit any HTML file in your editor.
-3. Save and refresh the browser to see your changes.
+**No npm. No build step. No internet required.**
+
+## ✨ Why DashSeed?
+
+Modern frontend projects often require package managers, CLI tools, build
+systems, and many dependencies before beginners can start coding. DashSeed
+keeps the setup small and the source code easy to inspect.
+
+It works well for classroom exercises, student projects, PHP and Laravel
+practice, prototypes, and small applications that need a clean admin interface.
+
+DashSeed is:
+
+- 🌱 Beginner friendly
+- ⚡ Simple to understand
+- 📦 Free from npm installation
+- 🛠️ Free from build commands
+- 🌐 Available offline
+- 📱 Responsive
+- 🎨 Built with Tailwind CSS 4 and daisyUI 5
+- 🧩 Easy to customize
+- 📄 Written in plain HTML, CSS, and JavaScript
+- 🚀 Ready to connect to PHP, Laravel, or another backend
+
+## 🚀 Get started
+
+No installation is required.
+
+1. Download or clone DashSeed.
+2. Open `index.html` in a modern browser.
+3. Open the project in your code editor.
+4. Edit an HTML file.
+5. Save the file and refresh your browser.
 
 You can open the files directly or use your editor's local preview server.
 
-## Project structure
+## 📄 Included pages
 
-```text
-adminkit/
-|-- index.html                    Dashboard
-|-- table.html                    Data table
-|-- form.html                     Create/edit form
-|-- profile.html                  Edit profile page
-|-- blank.html                    Starter page for new admin screens
-|-- login.html                    Login page
-|-- register.html                 Registration page
-|-- assets/
-|   |-- css/
-|   |   `-- daisyui-5.css         Local daisyUI component styles
-|   `-- js/
-|       |-- tailwindcss-4.js       Local Tailwind browser runtime
-|       |-- app.js                 Shared admin layout interactions
-|       `-- profile.js             Profile photo preview and removal
-`-- README.md                      Setup and customization guide
-```
-
-Keep the complete `assets` directory beside the HTML files. Every page needs
-the local styling files. The five admin pages use `assets/js/app.js`, while
-only `profile.html` also uses `assets/js/profile.js`.
-
-## Pages
-
-| File | Contents |
+| Page | Description |
 | --- | --- |
 | `index.html` | Dashboard with summary cards, recent records, and quick actions |
-| `table.html` | Sample table with search, filter, checkboxes, and pagination controls |
-| `form.html` | General create/edit form with image upload, checkboxes, radio buttons, and common fields |
-| `profile.html` | Edit profile with a photo preview, personal information, and password form |
-| `blank.html` | Starter page to copy when adding an admin screen |
+| `table.html` | Data table with search, filters, checkboxes, and pagination UI |
+| `form.html` | Create/edit form with common fields, image upload, checkboxes, and radio buttons |
+| `profile.html` | User profile, local photo preview, and password update interface |
+| `blank.html` | Starter page for creating an admin screen |
 | `login.html` | Login form with email, password, and remember-me fields |
 | `register.html` | Registration form with name, email, password, and confirmation fields |
 
 The five admin pages have a desktop sidebar, mobile sidebar, sticky topbar, and
-account footer. The authentication pages use a focused centered-card layout
-without admin navigation. Icons are inline SVG, so no icon library is needed.
+account footer. The login and registration pages use a focused card layout
+without admin navigation. Icons are inline SVG, so no icon library is required.
 
-## Authentication pages
+More useful pages and components can be added gradually without changing the
+simple structure of the project.
 
-Open `login.html` or choose **Log out** from the account dropdown. The login and
-registration pages link to each other:
+## 📁 Project structure
 
 ```text
-register.html <--> login.html --> index.html
-                              ^
-                              |
-                     Log out from admin
+dashseed/
+|-- index.html
+|-- table.html
+|-- form.html
+|-- profile.html
+|-- blank.html
+|-- login.html
+|-- register.html
+|-- assets/
+|   |-- css/
+|   |   `-- daisyui-5.css
+|   `-- js/
+|       |-- tailwindcss-4.js
+|       |-- app.js
+|       `-- profile.js
+`-- README.md
 ```
 
-### Login page
+Keep the complete `assets` directory beside the HTML files. Every page uses the
+local styling files. The five admin pages use `assets/js/app.js`, and only
+`profile.html` also uses `assets/js/profile.js`.
 
-Open `login.html` directly or choose **Log out** from an admin page. Its form
-contains:
+## 🎨 Tailwind CSS and daisyUI
 
-- `email` — required email address
-- `password` — required current password
-- `remember` — optional remember-me checkbox
+DashSeed follows one styling rule:
 
-**Forgot password?** is a placeholder link. **Register** opens `register.html`.
-Connect the form to your PHP or Laravel login route, validate the credentials on
-the server, create the authenticated session, and redirect a successful login to
-`index.html`.
+> **Use daisyUI for components and Tailwind CSS for layout and customization.**
 
-### Register page
-
-Open `register.html` directly or choose **Register** from the login page. Its
-form contains:
-
-- `name` — required full name
-- `email` — required email address
-- `password` — required password with a minimum of eight characters
-- `password_confirmation` — required password confirmation
-- `terms` — required terms checkbox
-
-**Log in** returns to `login.html`. The terms link is a placeholder. Connect the
-form to your PHP or Laravel registration route, validate and create the user on
-the server, and then redirect to the appropriate page for your application.
-
-The forms use familiar backend field names such as `email`, `password`,
-`password_confirmation`, and `remember`. They use native browser validation but
-do not authenticate or save an account by themselves. Connect their `method`
-and `action` attributes to your PHP or Laravel routes.
-
-The **Forgot password?** and **terms and conditions** links are placeholders.
-Replace `href="#"` when you add those pages. In a real application, logout
-should normally submit a protected backend request before redirecting to the
-login page; this static template links directly to `login.html` for demonstration.
-
-## JavaScript files
-
-| File | Used by | Purpose |
-| --- | --- | --- |
-| `assets/js/tailwindcss-4.js` | Every page | Generates Tailwind utilities in the browser |
-| `assets/js/app.js` | Five admin pages | Mobile sidebar, scroll locking, and account dropdown dismissal |
-| `assets/js/profile.js` | `profile.html` only | Local photo preview and removal |
-
-The page-specific scripts load at the bottom of the document:
+For example:
 
 ```html
-<script src="assets/js/app.js"></script>
-<!-- Include this second script only on the profile page. -->
-<script src="assets/js/profile.js"></script>
+<input type="text" class="input w-full" placeholder="Your name" />
 ```
 
-Edit `app.js` once to update shared behavior across all admin pages. Keep the
-sidebar element IDs and `data-account-menu` attributes when customizing the
-markup. These are ordinary scripts: no modules, bundler, or local server are
-required.
+Here, `input` comes from daisyUI and `w-full` comes from Tailwind CSS.
 
-## How the styling works
-
-Use **daisyUI for components** and **Tailwind for layout**:
+Use Tailwind utilities for responsive layouts:
 
 ```html
-<!-- daisyUI styles the input; Tailwind makes it full width. -->
-<input class="input w-full" placeholder="Your name" />
-
-<!-- Tailwind controls the responsive layout. -->
 <div class="grid gap-5 sm:grid-cols-2">
-  <!-- Put your fields or cards here. -->
+  <!-- Your content -->
 </div>
 ```
 
-Common component classes used in this project:
+Common component classes used in the project:
 
 | Component | Classes |
 | --- | --- |
@@ -160,10 +129,10 @@ Common component classes used in this project:
 | Card | `card card-border bg-base-100` |
 | Card content / actions | `card-body` / `card-actions` |
 
-## Active menu links
+## 🧭 Navigation and active links
 
-Navigation uses ordinary links between HTML files. The active item is marked
-manually in each admin page; daisyUI does not detect the URL for you.
+The admin pages use ordinary links between HTML files. The active sidebar item
+is marked manually because daisyUI does not detect the current URL.
 
 ```html
 <ul class="menu w-full">
@@ -172,76 +141,294 @@ manually in each admin page; daisyUI does not detect the URL for you.
 </ul>
 ```
 
-Each admin page has two navigation copies: desktop and mobile. Update both when
-changing menu links or the active item. `aria-current="page"` also identifies
-the current link to assistive technology.
+Each admin page has two navigation lists: one for desktop and one for mobile.
+Update both when adding a link or changing the active item. Keep only one
+`menu-active` link in each navigation list.
 
-## Account dropdown
+### Account dropdown
 
 Click **Admin User** at the bottom of either sidebar to open **Edit profile** and
-**Log out**. The dropdown opens upward so it stays inside the screen.
+**Log out**. The dropdown uses native `<details>` and `<summary>` elements with
+daisyUI's `dropdown` and `menu` classes.
 
-It uses native `<details>` and `<summary>` elements with daisyUI's `dropdown`
-and `menu` classes. Click the name again, click outside, select an action, or
-press Escape to close it. **Edit profile** opens `profile.html`, and the static
-**Log out** example opens `login.html`.
+- **Edit profile** opens `profile.html`.
+- The static **Log out** example opens `login.html`.
+- Click the account name again, click outside, select an action, or press Escape
+  to close the dropdown.
 
-## Edit profile page
+In a real application, logout should submit a protected backend request, end
+the authenticated session, and then redirect to the login page.
 
-Open `profile.html` directly or choose **Edit profile** from the account dropdown.
-Its active link appears in the account dropdown instead of the main navigation.
+## 🔐 Authentication pages
+
+The login and registration pages link to each other:
+
+```text
+register.html <--> login.html --> index.html
+                              ^
+                              |
+                     Log out from admin
+```
+
+### Login page
+
+Open `login.html` directly or choose **Log out** from an admin page. Its form
+contains:
+
+- `email` — required email address
+- `password` — required current password
+- `remember` — optional remember-me checkbox
+
+**Forgot password?** is a placeholder link. **Register** opens `register.html`.
+Connect the form to your login route, validate the credentials on the server,
+create the authenticated session, and redirect a successful login to
+`index.html`.
+
+### Register page
+
+Open `register.html` directly or choose **Register** from the login page. Its
+form contains:
+
+- `name` — required full name
+- `email` — required email address
+- `password` — required password with a minimum of eight characters
+- `password_confirmation` — required password confirmation
+- `terms` — required terms checkbox
+
+**Log in** returns to `login.html`. The terms link is a placeholder. Connect the
+form to your registration route, validate and create the user on the server,
+and redirect to the appropriate page for your application.
+
+## 👤 Profile page
+
+Open `profile.html` directly or choose **Edit profile** from the account
+dropdown. Its active link appears in the dropdown instead of the main sidebar.
 
 - Personal information includes name, email, phone, job title, company, city,
   country, and a short bio.
-- Select a PNG, JPG, or WebP photo to preview it. `assets/js/profile.js` handles
-  only the local preview; it does not upload the file.
-- Password fields use native required and minimum-length validation. Matching
-  passwords and verifying the current password belong in backend validation.
-- **Save changes** and **Update password** are normal submit buttons ready for
-  backend form actions. **Cancel** returns to the dashboard.
+- Select a PNG, JPG, or WebP photo to preview it in the page.
+- **Remove photo** clears the local preview and restores the initials.
+- `assets/js/profile.js` handles only photo preview and removal; it does not
+  upload the image.
+- Password fields use native required and minimum-length validation.
+- Password matching and current-password verification belong in backend
+  validation.
 
-## Add an admin page
+The **Save changes** and **Update password** buttons are ready to connect to
+backend routes. **Cancel** returns to the dashboard.
 
-1. Copy `blank.html` and give it a new filename.
-2. Change its `<title>`, topbar heading, and content inside `<main>`.
-3. Add its link to both navigation lists in every admin HTML file.
-4. Move `menu-active` and `aria-current="page"` to the new link in both lists.
+## 📝 General form page
 
-The shared admin layout is copied into each file intentionally, so every page
-can be opened and edited on its own. A sidebar or topbar change must be made in
-all five admin HTML files.
+`form.html` provides examples of:
 
-## Theme, font, and local assets
+- Text and email inputs
+- Select menus
+- Image file upload
+- Textareas
+- Independent checkboxes
+- Radio buttons
+- Primary and secondary actions
 
-Each page starts with `<html lang="en" data-theme="light">`. Change `light` to
-`dark` on every page to try the included dark theme. The template uses the
-device's system sans-serif font, so no Google Fonts connection is required.
+The form uses `method="post"` and `enctype="multipart/form-data"`, which are
+required when sending its image file to a backend. The checkboxes use separate
+names—`email_notifications`, `is_public`, and `is_featured`—so beginners can
+read each value clearly on the server.
 
-Every page loads these local files in its `<head>`:
+## ➕ Create a new admin page
+
+The easiest way to add an admin page is to copy `blank.html`.
+
+1. Copy `blank.html`.
+2. Rename it, for example `users.html`, `products.html`, or `settings.html`.
+3. Change its `<title>` and topbar heading.
+4. Add your content inside `<main>`.
+5. Add the page link to the desktop and mobile navigation lists in every admin
+   HTML file.
+6. Move `menu-active` and `aria-current="page"` to the new link on the new page.
+
+The shared layout is copied into each admin file intentionally so every page can
+be opened and edited independently. A sidebar or topbar change must be repeated
+in all five admin HTML files.
+
+## 🔌 Backend integration
+
+DashSeed is a frontend starter. Its forms do not authenticate users, upload
+files, or save data by themselves.
+
+You can connect the template to:
+
+- PHP
+- Laravel
+- Node.js and Express
+- Django
+- ASP.NET
+- Another server-side framework
+
+The forms use familiar field names such as:
+
+```text
+email
+password
+password_confirmation
+remember
+```
+
+Native browser validation improves the interface, but the backend must always
+validate submitted values, authorize actions, protect against CSRF, and safely
+store uploaded files and user data.
+
+## 📜 JavaScript files
+
+| File | Used by | Purpose |
+| --- | --- | --- |
+| `assets/js/tailwindcss-4.js` | Every page | Generates Tailwind utilities in the browser |
+| `assets/js/app.js` | Five admin pages | Mobile sidebar, scroll locking, and account dropdown dismissal |
+| `assets/js/profile.js` | `profile.html` only | Local photo preview and removal |
+
+Page-specific scripts load at the bottom of the document:
+
+```html
+<script src="assets/js/app.js"></script>
+<!-- Include this second script only on the profile page. -->
+<script src="assets/js/profile.js"></script>
+```
+
+Keep the sidebar element IDs and `data-account-menu` attributes when changing
+the shared layout. The scripts use plain JavaScript without modules or a
+bundler.
+
+## 🌐 Offline first
+
+The required daisyUI stylesheet and Tailwind browser runtime are stored inside
+the project:
 
 ```html
 <link rel="stylesheet" href="assets/css/daisyui-5.css" />
 <script src="assets/js/tailwindcss-4.js"></script>
 ```
 
-The local Tailwind browser runtime scans the page and generates utilities when
-the page opens. This keeps classroom setup simple and works offline. Tailwind's
-browser version is intended for development and learning; production projects
-should generate their CSS ahead of time with a build tool.
+The project uses the device's system sans-serif font, so Google Fonts is not
+required. You can work with the following simple loop while offline:
 
-## What works and what is a placeholder
+```text
+Download → Open → Edit → Refresh
+```
 
-- Page navigation, authentication-page links, account dropdowns, and the mobile
-  menu work without a backend.
-- Inputs, selects, checkboxes, radio buttons, and required fields use native
-  browser behavior.
-- Login, registration, profile, password, and general forms need backend routes
-  to process and save their submitted values.
-- Records and statistics are sample content. Search, filtering, pagination,
-  notifications, export, forgot-password, and terms pages are UI placeholders.
+This is useful for students, programming classes, offline classrooms,
+university projects, PHP assignments, Laravel practice, and small internal
+applications.
 
-## Documentation
+## ⚠️ Learning and development usage
 
+DashSeed uses Tailwind CSS's browser runtime to keep setup simple. The runtime
+scans each page and generates Tailwind utilities when the page opens.
+
+This approach is convenient for learning, prototypes, student projects, and
+classroom exercises. Tailwind's browser version is intended for development.
+For larger production applications, use a proper Tailwind build process and
+generate optimized CSS before deployment.
+
+## 🌓 Theme
+
+Every page starts with:
+
+```html
+<html lang="en" data-theme="light">
+```
+
+Change `light` to `dark` on every page to try the included dark theme. Colors
+such as `bg-base-100`, `bg-base-200`, `text-base-content`, and
+`border-base-300` automatically follow the selected daisyUI theme.
+
+## ✅ What works and what is a placeholder
+
+The following features work without a backend:
+
+- Navigation between pages
+- Responsive desktop and mobile sidebars
+- Account dropdown dismissal
+- Login and registration page links
+- Native form controls and browser validation
+- Local profile photo preview and removal
+
+The following features are examples or placeholders:
+
+- Form submission and data storage
+- Authentication and session management
+- Actual logout processing
+- Search, status filtering, select-all, and pagination logic
+- Notifications and export
+- Forgot-password and terms pages
+- Records, statistics, and dashboard data
+
+## 🗺️ Roadmap
+
+DashSeed will remain small and beginner friendly. Possible future additions
+include:
+
+- User management
+- Product management
+- Orders
+- Settings
+- Notifications
+- Modals
+- Charts
+- Tabs
+- Breadcrumbs
+- Advanced tables
+- 404 page
+- Forgot-password page
+- More form examples
+
+The goal is to provide enough reusable pieces for common student projects and
+small applications without turning DashSeed into a complicated admin framework.
+
+## 🎯 Who is DashSeed for?
+
+**Students** learning HTML, Tailwind CSS, PHP, Laravel, or web development.
+
+**Beginners** who want to understand an admin dashboard without complicated
+frontend tooling.
+
+**Teachers** who need a simple starter template for classroom projects.
+
+**Developers** who need a quick admin interface for prototypes or small
+projects.
+
+## 💡 Project philosophy
+
+> **Start simple. Learn by building. Grow when you need more. 🌱**
+
+DashSeed provides a small foundation that beginners can understand and extend
+themselves instead of hiding the project behind hundreds of components and
+complicated configuration.
+
+## 📚 Documentation
+
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Tailwind browser version](https://tailwindcss.com/docs/installation/play-cdn/)
+- [daisyUI](https://daisyui.com/)
 - [daisyUI components](https://daisyui.com/components/)
 - [daisyUI CDN files](https://daisyui.com/docs/cdn/)
-- [Tailwind browser version](https://tailwindcss.com/docs/installation/play-cdn/)
+
+## 🤝 Contributions
+
+Suggestions, improvements, and contributions are welcome. If you find a bug or
+have an idea for a useful beginner-friendly page or component, open an issue or
+submit a pull request.
+
+Please keep contributions aligned with the project's main goal:
+
+> **Simple, beginner-friendly, and easy to understand.**
+
+## ⭐ Support DashSeed
+
+If DashSeed helps with your learning or project, consider giving the repository
+a ⭐ on GitHub. It helps more students and beginner developers discover the
+project.
+
+---
+
+**DashSeed 🌱**
+
+*Start simple. Build something.*
