@@ -372,67 +372,45 @@
       <header
         class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-base-300 bg-base-100 px-4 sm:px-6 lg:px-8"
       >
-        <div class="flex min-w-0 items-center gap-3">
-          <button
-            id="openSidebar"
-            type="button"
-            class="btn btn-ghost btn-square shrink-0 lg:hidden"
-            aria-label="Open menu"
+        <button
+          id="openSidebar"
+          type="button"
+          class="btn btn-ghost btn-square shrink-0 lg:hidden"
+          aria-label="Open menu"
+        >
+          <svg
+            class="size-5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
           >
-            <svg
-              class="size-5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
-          <div class="min-w-0">
-            <h1 class="truncate text-sm font-semibold sm:text-base">Edit Profile</h1>
-            <p class="hidden truncate text-xs text-base-content/60 sm:block">Manage your account</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" class="btn btn-ghost btn-square" aria-label="Notifications">
-            <svg
-              class="size-5 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-              <path d="M10 21h4"></path>
-            </svg>
-          </button>
-          <a href="form.html" class="btn btn-neutral" aria-label="New record">
-            <svg
-              class="size-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M12 5v14M5 12h14"></path>
-            </svg>
-            <span class="hidden sm:inline">New</span>
-          </a>
-        </div>
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-ghost btn-square ml-auto" aria-label="Notifications">
+          <svg
+            class="size-5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M10 21h4"></path>
+          </svg>
+        </button>
       </header>
       <!-- Page content: customize this section for each screen -->
       <main class="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
         <div>
           <p class="text-sm text-base-content/60">Account settings</p>
-          <h2 class="mt-1 text-2xl font-semibold tracking-tight">Edit profile</h2>
+          <h1 class="mt-1 text-2xl font-semibold tracking-tight">Edit profile</h1>
           <p class="mt-2 text-sm text-base-content/60">
             Manage your personal information and password.
           </p>
@@ -447,7 +425,7 @@
             <!-- The selected photo is previewed only in this browser tab. -->
             <section class="card card-border min-w-0 bg-base-100" aria-labelledby="photoHeading">
               <div class="card-body gap-5">
-                <h3 id="photoHeading" class="card-title text-base">Profile photo</h3>
+                <h2 id="photoHeading" class="card-title text-base">Profile photo</h2>
                 <div class="flex flex-col items-center gap-3 py-2">
                   <div
                     class="flex size-24 items-center justify-center overflow-hidden rounded-full bg-base-200"
@@ -498,7 +476,7 @@
             >
               <div class="card-body gap-5">
                 <div>
-                  <h3 id="detailsHeading" class="card-title text-base">Personal information</h3>
+                  <h2 id="detailsHeading" class="card-title text-base">Personal information</h2>
                   <p class="mt-1 text-sm text-base-content/60">
                     Update your name and contact details.
                   </p>
@@ -618,7 +596,7 @@
         <section class="card card-border bg-base-100" aria-labelledby="passwordHeading">
           <form id="passwordForm" method="post" class="card-body gap-5">
             <div>
-              <h3 id="passwordHeading" class="card-title text-base">Change password</h3>
+              <h2 id="passwordHeading" class="card-title text-base">Change password</h2>
               <p class="mt-1 text-sm text-base-content/60">
                 Enter your current password and choose a new one.
               </p>

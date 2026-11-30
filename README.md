@@ -55,8 +55,10 @@ You can open the files directly or use your editor's local preview server.
 | `register.html` | Registration form with name, email, password, and confirmation fields |
 
 The five admin pages have a desktop sidebar, mobile sidebar, sticky topbar, and
-account footer. The login and registration pages use a focused card layout
-without admin navigation. Icons are inline SVG, so no icon library is required.
+account footer. The topbar contains a mobile menu button and notification bell;
+page headings and actions belong in the main content. The login and registration
+pages use a focused card layout without admin navigation. Icons are inline SVG,
+so no icon library is required.
 
 More useful pages and components can be added gradually without changing the
 simple structure of the project.
@@ -240,7 +242,7 @@ The easiest way to add an admin page is to copy `blank.html`.
 
 1. Copy `blank.html`.
 2. Rename it, for example `users.html`, `products.html`, or `settings.html`.
-3. Change its `<title>` and topbar heading.
+3. Change its `<title>` and main page heading.
 4. Add your content inside `<main>`.
 5. Add the page link to the desktop and mobile navigation lists in every admin
    HTML file.
