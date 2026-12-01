@@ -55,7 +55,7 @@ You can open the files directly or use your editor's local preview server.
 | `register.html` | Registration form with name, email, password, and confirmation fields |
 
 The five admin pages have a desktop sidebar, mobile sidebar, sticky topbar, and
-account footer. The topbar contains a mobile menu button and notification bell;
+account footer. The topbar contains a sidebar toggle button and notification bell;
 page headings and actions belong in the main content. The login and registration
 pages use a focused card layout without admin navigation. Icons are inline SVG,
 so no icon library is required.
@@ -146,6 +146,28 @@ is marked manually because daisyUI does not detect the current URL.
 Each admin page has two navigation lists: one for desktop and one for mobile.
 Update both when adding a link or changing the active item. Keep only one
 `menu-active` link in each navigation list.
+
+### Sidebar toggle
+
+The menu button at the left of the topbar works at every screen size:
+
+- On laptop and desktop screens (`lg`, 64rem and above), it hides or shows the
+  desktop sidebar. The content expands when the sidebar is hidden.
+- Below `lg`, it opens the mobile sidebar with a backdrop and locks page
+  scrolling. Use the close button, click the backdrop, or press Escape to close
+  it. If an account dropdown is open, Escape closes that dropdown first.
+- Keyboard focus stays inside the open mobile sidebar and returns to the toggle
+  when the sidebar closes. Hidden sidebars cannot receive keyboard focus.
+- Resizing across `lg` closes the mobile sidebar and clears the backdrop and
+  scroll lock. The desktop sidebar keeps its visibility choice within the page.
+- Reloading or opening another page starts with the desktop sidebar visible and
+  the mobile sidebar closed. The choice is not saved between pages.
+
+The shared logic lives in `assets/js/app.js`. The `desktopSidebar` and
+`pageWrapper` IDs let it toggle the desktop sidebar and its content spacing.
+The `openSidebar` ID is retained for the topbar button, which now acts as a
+toggle. Its `aria-controls` and `aria-expanded` attributes follow the active
+sidebar and its visibility.
 
 ### Account dropdown
 
@@ -284,7 +306,7 @@ store uploaded files and user data.
 | File | Used by | Purpose |
 | --- | --- | --- |
 | `assets/js/tailwindcss-4.js` | Every page | Generates Tailwind utilities in the browser |
-| `assets/js/app.js` | Five admin pages | Mobile sidebar, scroll locking, and account dropdown dismissal |
+| `assets/js/app.js` | Five admin pages | Desktop/mobile sidebar toggle, focus handling, scroll locking, and account dropdown dismissal |
 | `assets/js/profile.js` | `profile.html` only | Local photo preview and removal |
 
 Page-specific scripts load at the bottom of the document:
@@ -295,9 +317,10 @@ Page-specific scripts load at the bottom of the document:
 <script src="assets/js/profile.js"></script>
 ```
 
-Keep the sidebar element IDs and `data-account-menu` attributes when changing
-the shared layout. The scripts use plain JavaScript without modules or a
-bundler.
+Keep `desktopSidebar`, `pageWrapper`, `mobileSidebar`, `sidebarBackdrop`,
+`openSidebar`, `closeSidebar`, and the `data-account-menu` attributes when
+changing the shared layout. The scripts use plain JavaScript without modules
+or a bundler.
 
 ## 🌐 Offline first
 
@@ -347,7 +370,7 @@ such as `bg-base-100`, `bg-base-200`, `text-base-content`, and
 The following features work without a backend:
 
 - Navigation between pages
-- Responsive desktop and mobile sidebars
+- Responsive desktop and mobile sidebars with a toggle at every screen size
 - Account dropdown dismissal
 - Login and registration page links
 - Native form controls and browser validation
