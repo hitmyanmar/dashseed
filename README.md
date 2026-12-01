@@ -253,6 +253,10 @@ backend routes. **Cancel** returns to the dashboard.
 - Radio buttons
 - Primary and secondary actions
 
+The table's **Add New** button and **Edit** links open this form. Use
+**Back to table** above the form heading to return to `table.html`. The
+**Cancel** button at the bottom also returns to the table.
+
 The form uses `method="post"` and `enctype="multipart/form-data"`, which are
 required when sending its image file to a backend. The checkboxes use separate
 names—`email_notifications`, `is_public`, and `is_featured`—so beginners can
@@ -382,7 +386,7 @@ The following features are examples or placeholders:
 - Authentication and session management
 - Actual logout processing
 - Search, status filtering, select-all, and pagination logic
-- Notifications and export
+- Notifications
 - Forgot-password and terms pages
 - Records, statistics, and dashboard data
 
