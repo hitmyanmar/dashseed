@@ -50,11 +50,12 @@ You can open the files directly or use your editor's local preview server.
 | `table.html` | Data table with search, filters, checkboxes, and pagination UI |
 | `form.html` | Create/edit form with common fields, image upload, checkboxes, and radio buttons |
 | `profile.html` | User profile, local photo preview, and password update interface |
+| `components.html` | Reusable alerts, button states, form feedback, empty states, and a confirmation dialog |
 | `blank.html` | Starter page for creating an admin screen |
 | `login.html` | Login form with email, password, and remember-me fields |
 | `register.html` | Registration form with name, email, password, and confirmation fields |
 
-The five admin pages have a desktop sidebar, mobile sidebar, sticky topbar, and
+The six admin pages have a desktop sidebar, mobile sidebar, sticky topbar, and
 account footer. The topbar contains a sidebar toggle button;
 page headings and actions belong in the main content. The login and registration
 pages use a focused card layout without admin navigation. Icons are inline SVG,
@@ -71,6 +72,7 @@ dashseed/
 |-- table.html
 |-- form.html
 |-- profile.html
+|-- components.html
 |-- blank.html
 |-- login.html
 |-- register.html
@@ -89,7 +91,7 @@ dashseed/
 ```
 
 Keep the complete `assets` directory beside the HTML files. Every page uses the
-local styling files. The five admin pages use `assets/js/app.js`, and only
+local styling files. The six admin pages use `assets/js/app.js`, and only
 `profile.html` also uses `assets/js/profile.js`.
 
 ## 🎨 Tailwind CSS and daisyUI
@@ -268,6 +270,33 @@ required when sending its image file to a backend. The checkboxes use separate
 names—`email_notifications`, `is_public`, and `is_featured`—so beginners can
 read each value clearly on the server.
 
+## 🧩 Reusable components
+
+Open `components.html` from either sidebar to explore:
+
+- Success, warning, and error alerts
+- Loading and disabled buttons
+- A static inline form-error example
+- Empty-table and no-results states
+- A working delete-confirmation dialog
+
+The examples use daisyUI for components and Tailwind CSS for layout. Copy the
+commented HTML sections into your own pages and adjust the content. The form
+feedback field is read-only to demonstrate an error state; remove `readonly`
+and connect your own validation when reusing it in a form.
+
+When reusing an example more than once, give each copy unique IDs and update its
+labels, ARIA references, and dialog-opening target to match.
+
+The confirmation example uses a native `<dialog>` with daisyUI's `modal`,
+`modal-box`, `modal-action`, and `modal-backdrop` classes. Its open button calls
+`showModal()` inline. Cancel, Delete, and the backdrop use `method="dialog"`
+forms to close it; Escape also closes it. The example does not delete records,
+submit to a backend, or store data. It needs no extra JavaScript file.
+
+Other component states are static examples. The empty table's **Add first
+record** link opens `form.html`.
+
 ## ➕ Create a new admin page
 
 The easiest way to add an admin page is to copy `blank.html`.
@@ -282,7 +311,7 @@ The easiest way to add an admin page is to copy `blank.html`.
 
 The shared layout is copied into each admin file intentionally so every page can
 be opened and edited independently. A sidebar or topbar change must be repeated
-in all five admin HTML files.
+in all six admin HTML files.
 
 ## 🔌 Backend integration
 
@@ -316,7 +345,7 @@ store uploaded files and user data.
 | File | Used by | Purpose |
 | --- | --- | --- |
 | `assets/js/tailwindcss-4.js` | Every page | Generates Tailwind utilities in the browser |
-| `assets/js/app.js` | Five admin pages | Desktop/mobile sidebar toggle, focus handling, scroll locking, and account dropdown dismissal |
+| `assets/js/app.js` | Six admin pages | Desktop/mobile sidebar toggle, focus handling, scroll locking, and account dropdown dismissal |
 | `assets/js/profile.js` | `profile.html` only | Local photo checks, preview, and removal |
 
 Page-specific scripts load at the bottom of the document:
@@ -386,6 +415,7 @@ The following features work without a backend:
 - Login and registration page links
 - Native form controls and browser validation
 - Local profile photo validation, preview, and removal
+- Components-page confirmation dialog controls
 
 The following features are examples or placeholders:
 
@@ -406,7 +436,6 @@ include:
 - Orders
 - Settings
 - Notifications
-- Modals
 - Charts
 - Tabs
 - Breadcrumbs

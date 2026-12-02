@@ -81,24 +81,34 @@ syntax and diff whitespace checks passed. Other-browser checks remain in Phase 3
 
 ## Phase 2: Add Reusable Component Examples
 
-**Files:** New `components.html`; `assets/js/components.js` only if needed for
-native dialog interactions; six admin HTML files and `README.md`.
+**Files:** New `components.html`; navigation in the six admin HTML files and
+`README.md`. The agreed native dialog pattern uses inline `showModal()` and
+`method="dialog"` close forms, so no separate JavaScript file is needed.
 
-- [ ] Build `components.html` from `blank.html` with commented, reusable HTML
+- [x] Build `components.html` from `blank.html` with commented, reusable HTML
       examples of success/warning/error alerts, an empty table, a no-results
       state, inline form errors, and loading/disabled buttons.
-- [ ] Add a native `<dialog>` delete-confirmation example. Its open, cancel,
+- [x] Add a native `<dialog>` delete-confirmation example. Its open, cancel,
       confirm, and Escape interactions work locally; confirmation dismisses the
       example without sending a request or deleting application data.
-- [ ] Add a Components link to desktop/mobile navigation in all admin pages,
+- [x] Add a Components link to desktop/mobile navigation in all admin pages,
       including the new page, with correct active-link attributes.
-- [ ] Verify the component page on mobile/desktop, dialog focus/keyboard behavior,
+- [x] Verify the component page on mobile/desktop, dialog focus/keyboard behavior,
       and the existing sidebar/account controls. Keep examples usable offline.
-- [ ] Update the README's page list, project structure, script table, admin-page
+- [x] Update the README's page list, project structure, script table, admin-page
       count, and customization instructions for the new page.
 
 **Completion:** Beginners have one small page of useful patterns to copy, with
 working dialog controls and clear static state examples.
+
+Phase 2 verification: Edge checks passed for dialog open/cancel/confirm, Escape,
+backdrop dismissal, initial focus, background focus blocking, and focus return;
+390px and 320px layouts; offline navigation and active links on all six admin
+pages; and desktop/mobile sidebar interactions. Independent review identified
+two small reuse/keyboard issues. Their browser reproductions failed first, then
+passed after nesting the dialog inside its copyable section and removing the
+invisible backdrop button from the tab order. No browser JavaScript exceptions
+were observed. Custom-script syntax and diff whitespace checks passed.
 
 ## Phase 3: Prepare the Public Introduction
 
