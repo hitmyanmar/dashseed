@@ -55,7 +55,7 @@ You can open the files directly or use your editor's local preview server.
 | `register.html` | Registration form with name, email, password, and confirmation fields |
 
 The five admin pages have a desktop sidebar, mobile sidebar, sticky topbar, and
-account footer. The topbar contains a sidebar toggle button and notification bell;
+account footer. The topbar contains a sidebar toggle button;
 page headings and actions belong in the main content. The login and registration
 pages use a focused card layout without admin navigation. Icons are inline SVG,
 so no icon library is required.
@@ -77,11 +77,15 @@ dashseed/
 |-- assets/
 |   |-- css/
 |   |   `-- daisyui-5.css
+|   |-- images/
+|   |   `-- favicon.svg
 |   `-- js/
 |       |-- tailwindcss-4.js
 |       |-- app.js
 |       `-- profile.js
-`-- README.md
+|-- README.md
+|-- LICENSE
+`-- THIRD_PARTY_NOTICES.md
 ```
 
 Keep the complete `assets` directory beside the HTML files. Every page uses the
@@ -230,10 +234,12 @@ dropdown. Its active link appears in the dropdown instead of the main sidebar.
 
 - Personal information includes name, email, phone, job title, company, city,
   country, and a short bio.
-- Select a PNG, JPG, or WebP photo to preview it in the page.
-- **Remove photo** clears the local preview and restores the initials.
-- `assets/js/profile.js` handles only photo preview and removal; it does not
-  upload the image.
+- Select a PNG, JPG, or WebP photo up to 2 MB (2,097,152 bytes) to preview it.
+- Unsupported formats, oversized files, and images that cannot be opened show an
+  inline error. Invalid selections are cleared and the initials are restored.
+- **Remove photo** clears the local preview or error and restores the initials.
+- `assets/js/profile.js` handles photo checks, preview, and removal; it does not
+  upload the image. The backend must validate uploaded files again.
 - Password fields use native required and minimum-length validation.
 - Password matching and current-password verification belong in backend
   validation.
@@ -311,7 +317,7 @@ store uploaded files and user data.
 | --- | --- | --- |
 | `assets/js/tailwindcss-4.js` | Every page | Generates Tailwind utilities in the browser |
 | `assets/js/app.js` | Five admin pages | Desktop/mobile sidebar toggle, focus handling, scroll locking, and account dropdown dismissal |
-| `assets/js/profile.js` | `profile.html` only | Local photo preview and removal |
+| `assets/js/profile.js` | `profile.html` only | Local photo checks, preview, and removal |
 
 Page-specific scripts load at the bottom of the document:
 
@@ -337,7 +343,8 @@ the project:
 ```
 
 The project uses the device's system sans-serif font, so Google Fonts is not
-required. You can work with the following simple loop while offline:
+required. The DS brand mark and local SVG favicon also work offline. You can
+work with the following simple loop while offline:
 
 ```text
 Download → Open → Edit → Refresh
@@ -378,7 +385,7 @@ The following features work without a backend:
 - Account dropdown dismissal
 - Login and registration page links
 - Native form controls and browser validation
-- Local profile photo preview and removal
+- Local profile photo validation, preview, and removal
 
 The following features are examples or placeholders:
 
@@ -386,7 +393,6 @@ The following features are examples or placeholders:
 - Authentication and session management
 - Actual logout processing
 - Search, status filtering, select-all, and pagination logic
-- Notifications
 - Forgot-password and terms pages
 - Records, statistics, and dashboard data
 
@@ -439,6 +445,19 @@ complicated configuration.
 - [daisyUI](https://daisyui.com/)
 - [daisyUI components](https://daisyui.com/components/)
 - [daisyUI CDN files](https://daisyui.com/docs/cdn/)
+
+## 📜 License
+
+DashSeed is licensed under the [MIT License](LICENSE).
+Copyright (c) 2026 HiT Myanmar.
+
+The bundled libraries retain their own copyright notices and MIT licenses:
+
+- [Tailwind CSS browser runtime 4.3.3](https://github.com/tailwindlabs/tailwindcss)
+- [daisyUI 5.7.44](https://github.com/saadeghi/daisyui)
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for their source links,
+copyright notices, and license text.
 
 ## 🤝 Contributions
 

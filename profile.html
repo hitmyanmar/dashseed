@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
     <!-- daisyUI components + Tailwind layout utilities (no build step) -->
     <link rel="stylesheet" href="assets/css/daisyui-5.css" />
@@ -20,7 +21,7 @@
           <span
             class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral text-sm font-bold text-neutral-content"
           >
-            A
+            DS
           </span>
           <span>DashSeed</span>
         </a>
@@ -198,7 +199,7 @@
           <span
             class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral text-sm font-bold text-neutral-content"
           >
-            A
+            DS
           </span>
           <span>DashSeed</span>
         </a>
@@ -398,21 +399,6 @@
             <path d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
-        <button type="button" class="btn btn-ghost btn-square ml-auto" aria-label="Notifications">
-          <svg
-            class="size-5 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-            <path d="M10 21h4"></path>
-          </svg>
-        </button>
       </header>
       <!-- Page content: customize this section for each screen -->
       <main class="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
@@ -461,11 +447,12 @@
                     type="file"
                     accept="image/png,image/jpeg,image/webp"
                     class="file-input file-input-sm w-full min-w-0"
-                    aria-describedby="photoHelp"
+                    aria-describedby="photoHelp photoError"
                   />
                   <p id="photoHelp" class="mt-2 text-xs text-base-content/60">
                     PNG, JPG, or WebP. Maximum 2 MB.
                   </p>
+                  <p id="photoError" class="mt-2 text-xs text-error" role="alert" hidden></p>
                 </div>
                 <button
                   id="removePhoto"
