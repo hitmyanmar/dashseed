@@ -1,0 +1,5 @@
+_site/
+docs/*
+
+!docs/release/
+!docs/release/**

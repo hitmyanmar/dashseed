@@ -8,6 +8,19 @@ open `index.html`, and start editing.
 
 **No npm. No build step. No internet required.**
 
+[Source on GitHub](https://github.com/hitmyanmar/dashseed) ·
+[Report an issue](https://github.com/hitmyanmar/dashseed/issues)
+
+## 👀 Preview
+
+Desktop dashboard (1366 × 800):
+
+![DashSeed desktop dashboard with sidebar navigation, summary cards, recent records, and quick actions](assets/images/dashboard-desktop.png)
+
+Mobile dashboard (390 × 844):
+
+<img src="assets/images/dashboard-mobile.png" width="320" alt="DashSeed mobile dashboard with a sidebar toggle and vertically stacked summary cards" />
+
 ## ✨ Why DashSeed?
 
 Modern frontend projects often require package managers, CLI tools, build
@@ -80,12 +93,15 @@ dashseed/
 |   |-- css/
 |   |   `-- daisyui-5.css
 |   |-- images/
-|   |   `-- favicon.svg
+|   |   |-- favicon.svg
+|   |   |-- dashboard-desktop.png
+|   |   `-- dashboard-mobile.png
 |   `-- js/
 |       |-- tailwindcss-4.js
 |       |-- app.js
 |       `-- profile.js
 |-- README.md
+|-- CONTRIBUTING.md
 |-- LICENSE
 `-- THIRD_PARTY_NOTICES.md
 ```
@@ -474,6 +490,10 @@ complicated configuration.
 - [daisyUI](https://daisyui.com/)
 - [daisyUI components](https://daisyui.com/components/)
 - [daisyUI CDN files](https://daisyui.com/docs/cdn/)
+- [Contribution guide](CONTRIBUTING.md)
+- [Publishing the hosted demo](docs/deployment.md)
+- [Release verification](docs/release-checks.md)
+- [Prepared v0.1.0 release notes](docs/releases/v0.1.0.md)
 
 ## 📜 License
 
@@ -492,7 +512,8 @@ copyright notices, and license text.
 
 Suggestions, improvements, and contributions are welcome. If you find a bug or
 have an idea for a useful beginner-friendly page or component, open an issue or
-submit a pull request.
+submit a pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow,
+coding conventions, and checks to include with a change.
 
 Please keep contributions aligned with the project's main goal:
 
